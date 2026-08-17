@@ -1,0 +1,65 @@
+/* ==========================================================================
+   LATTICE X - MOTION SYSTEM
+   Functional, physics-grounded transitions only.
+   No decorative fluff. Respects prefers-reduced-motion.
+   ========================================================================== */
+
+/* Fade-and-slide entry for newly rendered views */
+.view-enter {
+  animation: viewFadeSlide 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes viewFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Resurfaced memory reveal motion */
+.memory-resurface-enter {
+  animation: memoryResurface 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes memoryResurface {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Skeleton Loading Shimmer (Subtle stone shift) */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--stone-200) 25%,
+    var(--stone-100) 50%,
+    var(--stone-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

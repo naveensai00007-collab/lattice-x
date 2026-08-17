@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Lattice X Master Monogram (Interlocking Architectural L & Negative Space Aperture) -->
+  <rect width="100" height="100" rx="22" fill="#181614"/>
+  <!-- Primary L Structure -->
+  <path d="M28 22 H42 V64 H72 V78 H28 Z" fill="#FBF9F4"/>
+  <!-- Interlocking Copper Angular Beam -->
+  <path d="M42 42 L68 68 H54 L35 49 Z" fill="#B34E26"/>
+  <!-- Precision Negative Space Notch -->
+  <path d="M42 22 L28 36 V22 Z" fill="#B34E26"/>
+  <path d="M72 64 L58 78 H72 Z" fill="#B34E26" opacity="0.85"/>
+</svg>

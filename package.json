@@ -1,0 +1,27 @@
+{
+  "name": "lattice-x",
+  "version": "1.0.0",
+  "description": "Lattice X — The World's First Memory Operating System (Founder Mode)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "build": "echo 'Static build ready'",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "memory-operating-system",
+    "cognitive-science",
+    "local-first",
+    "product-design",
+    "founder-mode",
+    "linear-ux",
+    "stripe-clarity",
+    "apple-human-interface"
+  ],
+  "author": "Lattice X Core Team",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

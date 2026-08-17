@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Lattice X — Memory Operating System</title>
+  <meta name="description" content="Lattice X is the world's first Memory Operating System. Built on first-principles cognitive ergonomics.">
+  <meta name="theme-color" content="#F7F8FA">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Inter typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="System Navigation">
+      <div>
+        <div class="brand-row">
+          <img src="assets/favicon.svg" alt="Lattice X Logo" width="22" height="22" style="border-radius: 4px;">
+          <div class="brand-title-group">
+            <span class="brand-title">Lattice</span>
+            <span class="brand-tag">MOS</span>
+          </div>
+        </div>
+
+        <nav>
+          <div class="nav-stack">
+            <button class="nav-button active" data-nav-view="today" id="nav-item-today">
+              <span class="nav-label-cluster">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                <span>Today</span>
+              </span>
+              <kbd class="kbd-badge">1</kbd>
+            </button>
+
+            <button class="nav-button" data-nav-view="memory" id="nav-item-memory">
+              <span class="nav-label-cluster">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3"></path><circle cx="12" cy="12" r="9"></circle></svg>
+                <span>Memory</span>
+              </span>
+              <kbd class="kbd-badge">2</kbd>
+            </button>
+
+            <button class="nav-button" data-nav-view="connections" id="nav-item-connections">
+              <span class="nav-label-cluster">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.5 8.5l7 7"></path></svg>
+                <span>Connections</span>
+              </span>
+              <kbd class="kbd-badge">3</kbd>
+            </button>
+
+            <button class="nav-button" data-nav-view="ask" id="nav-item-ask">
+              <span class="nav-label-cluster">
+                <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                <span>Ask</span>
+              </span>
+              <kbd class="kbd-badge">4</kbd>
+            </button>
+
+            <button class="nav-button" data-nav-view="capture" id="nav-item-capture">
+              <span class="nav-label-cluster">
+                <svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Capture</span>
+              </span>
+              <kbd class="kbd-badge">C</kbd>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-primary" id="quick-capture-btn" aria-label="Instant Capture">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Capture Thought</span>
+        </button>
+
+        <button class="btn-ghost" id="theme-toggle-btn" style="justify-content: space-between; width: 100%;" aria-label="Toggle Theme">
+          <span>Appearance</span>
+          <span class="text-caption">Theme</span>
+        </button>
+
+        <button class="btn-ghost" onclick="window.LatticeApp.toggleShortcutsModal()" style="justify-content: space-between; width: 100%;" aria-label="Shortcuts">
+          <span>Shortcuts</span>
+          <kbd class="kbd-badge">?</kbd>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="content-viewport" id="main-viewport" role="main">
+      <div class="content-inner" id="app-main-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Capture Modal (< 3s Ingest) -->
+  <div class="modal-backdrop" id="capture-modal" role="dialog" aria-modal="true" aria-labelledby="capture-heading">
+    <div class="modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 id="capture-heading" class="text-heading">Instant Memory Ingest</h2>
+        <button class="btn-ghost" onclick="window.LatticeApp.closeCaptureModal()" aria-label="Close modal">✕</button>
+      </div>
+      <div id="capture-modal-body">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal (?) -->
+  <div class="modal-backdrop" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-heading">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 id="shortcuts-heading" class="text-heading">Keyboard Shortcuts</h2>
+        <button class="btn-ghost" onclick="window.LatticeApp.toggleShortcutsModal()" aria-label="Close modal">✕</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Today Screen</span> <kbd class="kbd-badge">1</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Memory Stream</span> <kbd class="kbd-badge">2</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Connections</span> <kbd class="kbd-badge">3</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Ask Engine</span> <kbd class="kbd-badge">4</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Instant Ingest</span> <kbd class="kbd-badge">C</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Vim Next / Prev</span> <kbd class="kbd-badge">J</kbd> / <kbd class="kbd-badge">K</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: var(--bg-surface-subtle); border-radius: var(--radius-xs);">
+          <span class="text-body">Focus Search / Ask</span> <kbd class="kbd-badge">/</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-notice" role="status" aria-live="polite">
+    <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-message">Memory captured.</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

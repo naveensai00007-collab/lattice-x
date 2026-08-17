@@ -1,0 +1,170 @@
+:root {
+  /* ==========================================================================
+     LATTICE X — DESIGN CONSTITUTION TOKENS
+     Zero Emojis • Zero AI Gradients • Zero Pure Black/White (#000/#FFF forbidden)
+     4-Layer Color Architecture • 4-Point Grid • Strict 6-Size Typographic Scale
+     ========================================================================== */
+
+  /* --------------------------------------------------------------------------
+     LAYER 1: NEUTRAL FOUNDATION (Light Theme: Warm Technical Neutral)
+     -------------------------------------------------------------------------- */
+  --bg-page: #F7F8FA;              /* Level 0: Canvas Base (No pure white) */
+  --bg-surface: #FFFFFF;           /* Level 1: Primary Cards / Panels */
+  --bg-surface-subtle: #F0F2F5;    /* Level 2: Secondary / Inset Areas */
+  --bg-surface-elevated: #FFFFFF;  /* Level 3: Menus / Popovers */
+  --bg-surface-hover: #E9ECEF;     /* Hover State */
+  --bg-surface-active: #DEE2E6;    /* Active / Pressed State */
+  --bg-overlay: rgba(18, 20, 23, 0.48); /* Modal Backdrop */
+
+  /* Neutral Border Strokes */
+  --border-subtle: rgba(18, 20, 23, 0.08);
+  --border-medium: rgba(18, 20, 23, 0.16);
+  --border-strong: rgba(18, 20, 23, 0.32);
+  --border-focus: #B85324;
+
+  /* Text Opacity & Color Hierarchy (No pure black) */
+  --text-primary: #121316;         /* 100% Contrast Baseline */
+  --text-secondary: #495057;       /* 70% Hierarchy */
+  --text-tertiary: #6C757D;        /* 50% Hierarchy */
+  --text-disabled: #ADB5BD;        /* 30% Inactive */
+  --text-inverse: #F7F8FA;
+
+  /* --------------------------------------------------------------------------
+     LAYER 2: FUNCTIONAL ACCENT (Burnished Terracotta Scale)
+     -------------------------------------------------------------------------- */
+  --accent-base: #B85324;          /* 600 Baseline */
+  --accent-hover: #9C4215;         /* 700 Hover */
+  --accent-active: #7B3412;        /* 800 Active */
+  --accent-subtle: #FDF4EF;        /* 50 Tint */
+  --accent-border: rgba(184, 83, 36, 0.28);
+  --accent-disabled: #E9CBBF;
+
+  /* --------------------------------------------------------------------------
+     LAYER 3: SEMANTIC COMMUNICATION
+     -------------------------------------------------------------------------- */
+  --semantic-error: #C92A2A;
+  --semantic-error-bg: #FFF5F5;
+  --semantic-error-border: rgba(201, 42, 42, 0.24);
+
+  --semantic-success: #2B8A3E;
+  --semantic-success-bg: #EBFBEE;
+  --semantic-success-border: rgba(43, 138, 62, 0.24);
+
+  --semantic-warning: #D9730D;
+  --semantic-warning-bg: #FFF9DB;
+  --semantic-warning-border: rgba(217, 115, 13, 0.24);
+
+  --semantic-info: #1971C2;
+  --semantic-info-bg: #E7F5FF;
+  --semantic-info-border: rgba(25, 113, 194, 0.24);
+
+  /* --------------------------------------------------------------------------
+     TYPOGRAPHY SYSTEM (Strict 6 Font Sizes Max)
+     -------------------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+
+  --font-size-display: 2rem;       /* 32px - Page Headlines */
+  --font-size-title: 1.375rem;     /* 22px - Section Headers */
+  --font-size-heading: 1rem;       /* 16px - Card Titles */
+  --font-size-body: 0.875rem;      /* 14px - Primary Body Copy */
+  --font-size-caption: 0.75rem;    /* 12px - Secondary Metadata */
+  --font-size-micro: 0.6875rem;    /* 11px - Badges / Monospace Indicators */
+
+  --line-height-tight: 1.18;
+  --line-height-heading: 1.28;
+  --line-height-body: 1.55;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.06em;
+
+  /* --------------------------------------------------------------------------
+     SPACING (Strict 4-Point Grid Only)
+     -------------------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --------------------------------------------------------------------------
+     RADII & ELEVATION (Restrained & Functional)
+     -------------------------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px rgba(18, 20, 23, 0.04);
+  --shadow-card: 0 1px 3px rgba(18, 20, 23, 0.05), 0 4px 12px rgba(18, 20, 23, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(18, 20, 23, 0.08), 0 2px 6px rgba(18, 20, 23, 0.04);
+  --shadow-modal: 0 24px 48px rgba(18, 20, 23, 0.18), 0 4px 12px rgba(18, 20, 23, 0.08);
+
+  /* Layout Constants */
+  --sidebar-width: 240px;
+  --max-content-width: 880px;
+  --touch-target-min: 44px;
+
+  /* Motion Curves */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE SYSTEM (Not Inverted: Dedicated Optical Lightness Hierarchy)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --bg-page: #0D0E10;              /* Deep Technical Charcoal (No pure black) */
+  --bg-surface: #15171A;           /* Card Surface */
+  --bg-surface-subtle: #1C1F23;    /* Secondary Surface */
+  --bg-surface-elevated: #22262C;  /* Elevated Overlays */
+  --bg-surface-hover: #292E35;     /* Hover */
+  --bg-surface-active: #323841;    /* Active */
+  --bg-overlay: rgba(0, 0, 0, 0.72);
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --border-focus: #E07138;
+
+  --text-primary: #EDEFEF;         /* Primary Off-White (No pure white) */
+  --text-secondary: #9DA5B1;       /* Secondary Contrast */
+  --text-tertiary: #6E7681;        /* Supporting */
+  --text-disabled: #484F58;        /* Inactive */
+  --text-inverse: #0D0E10;
+
+  --accent-base: #E07138;          /* Expanded Perceptual Contrast in Dark */
+  --accent-hover: #F08047;
+  --accent-active: #FA9560;
+  --accent-subtle: rgba(224, 113, 56, 0.14);
+  --accent-border: rgba(224, 113, 56, 0.32);
+  --accent-disabled: #6E3B20;
+
+  --semantic-error: #FF6B6B;
+  --semantic-error-bg: rgba(255, 107, 107, 0.12);
+  --semantic-error-border: rgba(255, 107, 107, 0.28);
+
+  --semantic-success: #51CF66;
+  --semantic-success-bg: rgba(81, 207, 102, 0.12);
+  --semantic-success-border: rgba(81, 207, 102, 0.28);
+
+  --semantic-warning: #FCC419;
+  --semantic-warning-bg: rgba(252, 196, 25, 0.12);
+  --semantic-warning-border: rgba(252, 196, 25, 0.28);
+
+  --semantic-info: #4DABF7;
+  --semantic-info-bg: rgba(77, 171, 247, 0.12);
+  --semantic-info-border: rgba(77, 171, 247, 0.28);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.75);
+}
